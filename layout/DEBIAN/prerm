@@ -1,4 +1,0 @@
-#!/bin/sh
-# Do not alter mobile preferences from a root maintainer script or broadcast stale state.
-# postrm remove unloads the daemon hook. Upgrades preserve user settings.
-exit 0

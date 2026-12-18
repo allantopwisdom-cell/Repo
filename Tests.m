@@ -6,6 +6,12 @@ int main(void) {
     assert(!number(@(-1),NO));
     assert(!number(@(1.5),NO));
     assert(!number(@2,YES));
+    assert(!number(@(-1),YES));
+    assert([number(@0,YES) isEqual:@NO]);
+    assert([problem(EPERM) isEqual:@"权限不足"]);
+    assert([problem(EACCES) isEqual:@"权限不足"]);
+    assert([fmt(@NO) isEqual:@"未知"]);
+    assert([fmt(@0) isEqual:@"0"]);
     assert(!number(@"1",YES));
     assert(!number(NSNull.null,NO));
     assert([compare(number(@YES,YES),@1) isEqual:@"一致"]);
@@ -25,6 +31,9 @@ int main(void) {
     NSString *err=nil;
     NSString *p=[NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
     assert(!readJSON(p,NSDictionary.class,&err) && [err isEqual:@"未找到"]);
+    assert(!symlink("/dev/null",p.fileSystemRepresentation));
+    assert(!readJSON(p,NSDictionary.class,&err));
+    assert(!unlink(p.fileSystemRepresentation));
     assert([@"{bad" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL]);
     assert(!readJSON(p,NSDictionary.class,&err));
     assert([@"{\"applied\":0,\"pending\":1}" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL]);
